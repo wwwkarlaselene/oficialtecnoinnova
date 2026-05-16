@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TecnoInnova | Seguridad Electrónica & Automatización</title>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --blue-deep:   #0d2b5e;
+      --blue-mid:    #1b5cbf;
+      --blue-light:  #3a8fd9;
+      --blue-pale:   #d6eaf8;
+      --gray-dark:   #3d4a5c;
+      --gray-mid:    #6b7a8d;
+      --gray-light:  #e8ecf0;
+      --white:       #ffffff;
+      --accent:      #00c6ff;
+      --shadow:      0 8px 32px rgba(13,43,94,.18);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior:smooth; }
+
+    body {
+      font-family:'Source Sans 3', sans-serif;
+      color: var(--gray-dark);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ──────────── NAVBAR ──────────── */
+    nav {
+      position: fixed; top:0; width:100%; z-index:1000;
+      background: rgba(13,43,94,.97);
+      backdrop-filter: blur(12px);
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 0 5%;
+      height: 70px;
+      box-shadow: 0 2px 20px rgba(0,0,0,.3);
+    }
+
+    .nav-logo {
+      display:flex; align-items:center; gap:12px;
+      text-decoration:none;
+    }
+
+    .nav-logo img {
+      height:42px; filter: brightness(0) invert(1);
+    }
+
+    .nav-brand {
+      font-family:'Exo 2', sans-serif;
+      font-weight:900; font-size:1.4rem;
+      color: var(--white);
+      letter-spacing:.04em;
+    }
+
+    .nav-brand span { color: var(--accent); }
+
+    .nav-links {
+      display:flex; gap:28px; list-style:none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,.85);
+      text-decoration:none;
+      font-family:'Exo 2', sans-serif;
+      font-weight:600; font-size:.88rem;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      transition: color .2s;
+      position:relative;
+    }
+
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-4px; left:0;
+      width:0; height:2px; background:var(--accent);
+      transition:width .25s;
+    }
+
+    .nav-links a:hover { color:var(--accent); }
+    .nav-links a:hover::after { width:100%; }
+
+    .nav-cta {
+      background: var(--blue-light);
+      color: var(--white) !important;
+      padding:8px 20px; border-radius:6px;
+      transition: background .2s !important;
+    }
+
+    .nav-cta:hover { background:var(--accent) !important; }
+
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+    .hamburger span { width:26px; height:2px; background:var(--white); border-radius:2px; transition:.3s; }
+
+    /* ──────────── HERO ──────────── */
+    #inicio {
+      min-height:100vh;
+      background: linear-gradient(135deg, var(--blue-deep) 0%, #0a1f45 40%, #1b3d78 100%);
+      display:flex; align-items:center; justify-content:center;
+      position:relative; overflow:hidden;
+      padding-top:70px;
+    }
+
+    .hero-grid {
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(0,198,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,198,255,.05) 1px, transparent 1px);
+      background-size:50px 50px;
+    }
+
+    .hero-glow {
+      position:absolute; width:600px; height:600px;
+      border-radius:50%;
+      background: radial-gradient(circle, rgba(0,198,255,.15) 0%, transparent 70%);
+      top:50%; left:50%; transform:translate(-50%,-50%);
+    }
+
+    .hero-content {
+      position:relative; text-align:center;
+      max-width:900px; padding:0 20px;
+    }
+
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      background: rgba(0,198,255,.15);
+      border:1px solid rgba(0,198,255,.35);
+      border-radius:50px; padding:6px 18px;
+      color:var(--accent); font-size:.82rem;
+      font-family:'Exo 2', sans-serif; font-weight:600;
+      letter-spacing:.1em; text-transform:uppercase;
+      margin-bottom:24px;
+      animation: fadeDown .7s ease both;
+    }
+
+    .hero-logo-img {
+      width:130px; margin-bottom:24px;
+      animation: fadeDown .7s .1s ease both;
+      filter: drop-shadow(0 0 30px rgba(0,198,255,.4));
+    }
+
+    .hero-title {
+      font-family:'Exo 2', sans-serif;
+      font-size:clamp(2.5rem,6vw,4.2rem);
+      font-weight:900; color:var(--white);
+      line-height:1.1; margin-bottom:16px;
+      animation: fadeDown .7s .2s ease both;
+    }
+
+    .hero-title span { color:var(--accent); }
+
+    .hero-subtitle {
+      font-size:clamp(1rem,2.5vw,1.25rem);
+      color:rgba(255,255,255,.75);
+      max-width:620px; margin:0 auto 36px;
+      line-height:1.7;
+      animation: fadeDown .7s .3s ease both;
+    }
+
+    .hero-btns {
+      display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+      animation: fadeDown .7s .4s ease both;
+    }
+
+    .btn-primary {
+      background: var(--blue-light);
+      color:var(--white); padding:14px 32px;
+      border-radius:8px; text-decoration:none;
+      font-family:'Exo 2', sans-serif; font-weight:700;
+      font-size:.95rem; letter-spacing:.04em;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(58,143,217,.4);
+    }
+
+    .btn-primary:hover {
+      transform:translateY(-2px);
+      box-shadow: 0 8px 28px rgba(58,143,217,.55);
+    }
+
+    .btn-wa {
+      background: #25d366;
+      color:var(--white); padding:14px 32px;
+      border-radius:8px; text-decoration:none;
+      font-family:'Exo 2', sans-serif; font-weight:700;
+      font-size:.95rem; letter-spacing:.04em;
+      display:flex; align-items:center; gap:10px;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(37,211,102,.35);
+    }
+
+    .btn-wa:hover {
+      transform:translateY(-2px);
+      box-shadow: 0 8px 28px rgba(37,211,102,.5);
+    }
+
+    .hero-scroll {
+      position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:6px;
+      color:rgba(255,255,255,.45); font-size:.75rem;
+      font-family:'Exo 2',sans-serif; letter-spacing:.08em;
+      animation: bounce 2s infinite;
+    }
+
+    /* ──────────── CAROUSEL ──────────── */
+    #servicios {
+      padding:90px 5%;
+      background: var(--gray-light);
+    }
+
+    .section-header {
+      text-align:center; margin-bottom:56px;
+    }
+
+    .section-tag {
+      font-family:'Exo 2', sans-serif; font-weight:700;
+      font-size:.78rem; letter-spacing:.15em; text-transform:uppercase;
+      color:var(--blue-light); margin-bottom:10px;
+    }
+
+    .section-title {
+      font-family:'Exo 2', sans-serif;
+      font-size:clamp(1.8rem,4vw,2.8rem);
+      font-weight:900; color:var(--blue-deep);
+      margin-bottom:12px;
+    }
+
+    .section-sub {
+      color:var(--gray-mid); font-size:1.05rem; max-width:540px; margin:0 auto;
+      line-height:1.7;
+    }
+
+    .carousel-wrap { position:relative; overflow:hidden; border-radius:16px; }
+
+    .carousel-track {
+      display:flex; transition:transform .5s cubic-bezier(.4,0,.2,1);
+    }
+
+    .carousel-slide {
+      min-width:100%; position:relative;
+    }
+
+    .carousel-slide img {
+      width:100%; height:480px; object-fit:cover; display:block;
+    }
+
+    .slide-caption {
+      position:absolute; bottom:0; left:0; right:0;
+      background:linear-gradient(transparent, rgba(13,43,94,.88));
+      padding:40px 36px 28px;
+      color:var(--white);
+    }
+
+    .slide-caption h3 {
+      font-family:'Exo 2', sans-serif; font-weight:800;
+      font-size:1.5rem; margin-bottom:6px;
+    }
+
+    .slide-caption p { color:rgba(255,255,255,.8); font-size:.95rem; }
+
+    .carousel-btn {
+      position:absolute; top:50%; transform:translateY(-50%);
+      background:rgba(255,255,255,.15); backdrop-filter:blur(8px);
+      border:1px solid rgba(255,255,255,.25);
+      color:var(--white); width:50px; height:50px;
+      border-radius:50%; font-size:1.1rem;
+      cursor:pointer; display:flex; align-items:center; justify-content:center;
+      transition:background .2s; z-index:10;
+    }
+
+    .carousel-btn:hover { background:rgba(255,255,255,.3); }
+    .carousel-prev { left:18px; }
+    .carousel-next { right:18px; }
+
+    .carousel-dots {
+      display:flex; justify-content:center; gap:8px; margin-top:18px;
+    }
+
+    .dot {
+      width:8px; height:8px; border-radius:50%;
+      background:var(--gray-mid); cursor:pointer; transition:.2s;
+    }
+
+    .dot.active { background:var(--blue-light); width:24px; border-radius:4px; }
+
+    /* ──────────── MISIÓN / VISIÓN ──────────── */
+    #mision {
+      padding:90px 5%;
+      background:var(--white);
+    }
+
+    .mv-grid {
+      display:grid; grid-template-columns:1fr 1fr; gap:32px;
+      max-width:1100px; margin:0 auto;
+    }
+
+    .mv-card {
+      background:var(--blue-deep);
+      border-radius:16px; padding:44px 40px;
+      position:relative; overflow:hidden;
+      color:var(--white);
+    }
+
+    .mv-card::before {
+      content:''; position:absolute; top:-60px; right:-60px;
+      width:200px; height:200px; border-radius:50%;
+      background:rgba(0,198,255,.08);
+    }
+
+    .mv-card.vision { background:var(--blue-mid); }
+
+    .mv-icon {
+      width:56px; height:56px; border-radius:12px;
+      background:rgba(0,198,255,.15);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.5rem; color:var(--accent);
+      margin-bottom:20px;
+    }
+
+    .mv-card h2 {
+      font-family:'Exo 2', sans-serif; font-weight:900;
+      font-size:1.7rem; margin-bottom:16px;
+      color:var(--white);
+    }
+
+    .mv-card p {
+      color:rgba(255,255,255,.82); line-height:1.8; font-size:1rem;
+    }
+
+    /* ──────────── VALORES ──────────── */
+    #valores {
+      padding:90px 5%;
+      background:linear-gradient(180deg, #f0f4f9 0%, #e8ecf0 100%);
+    }
+
+    .valores-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+      gap:24px;
+      max-width:1100px; margin:0 auto;
+    }
+
+    .valor-card {
+      background:var(--white);
+      border-radius:14px; padding:36px 30px;
+      border-left:4px solid var(--blue-light);
+      box-shadow:var(--shadow);
+      transition:transform .25s, box-shadow .25s;
+      position:relative;
+    }
+
+    .valor-card:hover {
+      transform:translateY(-6px);
+      box-shadow:0 16px 40px rgba(13,43,94,.2);
+    }
+
+    .valor-card:nth-child(2) { border-color:var(--accent); }
+    .valor-card:nth-child(3) { border-color:#4caf7d; }
+    .valor-card:nth-child(4) { border-color:#f39c12; }
+    .valor-card:nth-child(5) { border-color:#9b59b6; }
+    .valor-card:nth-child(6) { border-color:#e74c3c; }
+
+    .valor-icon {
+      font-size:1.8rem; margin-bottom:14px;
+      display:block;
+    }
+
+    .valor-card h3 {
+      font-family:'Exo 2', sans-serif; font-weight:800;
+      font-size:1.15rem; color:var(--blue-deep);
+      margin-bottom:10px; text-transform:uppercase;
+      letter-spacing:.04em;
+    }
+
+    .valor-card p { color:var(--gray-mid); line-height:1.75; font-size:.95rem; }
+
+    /* ──────────── LOGO SECTION ──────────── */
+    #logo {
+      padding:90px 5%;
+      background:var(--blue-deep);
+    }
+
+    .logo-section-inner {
+      max-width:1000px; margin:0 auto;
+      display:grid; grid-template-columns:auto 1fr; gap:60px;
+      align-items:center;
+    }
+
+    .logo-display {
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:20px;
+      padding:48px;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    .logo-display img {
+      width:220px;
+      filter: drop-shadow(0 0 40px rgba(0,198,255,.5));
+    }
+
+    .logo-info .section-tag { color:var(--accent); }
+
+    .logo-info .section-title { color:var(--white); margin-bottom:28px; }
+
+    .logo-items { display:flex; flex-direction:column; gap:20px; }
+
+    .logo-item {
+      display:flex; gap:16px; align-items:flex-start;
+    }
+
+    .logo-item-dot {
+      width:10px; height:10px; border-radius:50%;
+      background:var(--accent); flex-shrink:0; margin-top:6px;
+    }
+
+    .logo-item p {
+      color:rgba(255,255,255,.8); line-height:1.7; font-size:.97rem;
+    }
+
+    .logo-item strong { color:var(--accent); }
+
+    /* ──────────── MAPA ──────────── */
+    #ubicacion {
+      padding:90px 5%;
+      background:var(--white);
+    }
+
+    .map-wrap {
+      max-width:1100px; margin:0 auto;
+      border-radius:16px; overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+
+    .map-wrap iframe {
+      width:100%; height:450px; border:none; display:block;
+    }
+
+    /* ──────────── CHATBOT ──────────── */
+    .chatbot-trigger {
+      position:fixed; bottom:24px; right:24px; z-index:999;
+      width:60px; height:60px; border-radius:50%;
+      background:var(--blue-mid);
+      color:var(--white); font-size:1.4rem;
+      border:none; cursor:pointer;
+      box-shadow:0 6px 20px rgba(27,92,191,.5);
+      transition:transform .2s, box-shadow .2s;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    .chatbot-trigger:hover {
+      transform:scale(1.1);
+      box-shadow:0 10px 28px rgba(27,92,191,.65);
+    }
+
+    .chatbot-panel {
+      position:fixed; bottom:96px; right:24px; z-index:998;
+      width:340px; background:var(--white);
+      border-radius:18px;
+      box-shadow:0 12px 48px rgba(13,43,94,.22);
+      overflow:hidden;
+      transform:scale(.9) translateY(16px);
+      opacity:0; pointer-events:none;
+      transition:all .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    .chatbot-panel.open {
+      transform:scale(1) translateY(0);
+      opacity:1; pointer-events:all;
+    }
+
+    .chat-header {
+      background:var(--blue-deep);
+      padding:18px 20px;
+      display:flex; align-items:center; gap:12px;
+    }
+
+    .chat-avatar {
+      width:40px; height:40px; border-radius:50%;
+      background:var(--blue-light);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1rem; color:var(--white);
+    }
+
+    .chat-header-info h4 {
+      font-family:'Exo 2', sans-serif; font-weight:700;
+      font-size:.95rem; color:var(--white);
+    }
+
+    .chat-status {
+      display:flex; align-items:center; gap:5px;
+      font-size:.75rem; color:rgba(255,255,255,.7);
+    }
+
+    .status-dot {
+      width:7px; height:7px; border-radius:50%; background:#25d366;
+    }
+
+    .chat-close {
+      margin-left:auto; background:none; border:none;
+      color:rgba(255,255,255,.7); cursor:pointer; font-size:1rem;
+    }
+
+    .chat-body { padding:18px; display:flex; flex-direction:column; gap:12px; }
+
+    .chat-msg {
+      background:#f0f4f9; border-radius:12px 12px 12px 4px;
+      padding:12px 16px; font-size:.9rem; line-height:1.6;
+      max-width:88%; color:var(--gray-dark);
+    }
+
+    .chat-msg.bot {
+      background:var(--blue-pale); color:var(--blue-deep);
+    }
+
+    .quick-replies {
+      display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;
+    }
+
+    .qr-btn {
+      background:none; border:1.5px solid var(--blue-light);
+      color:var(--blue-mid); font-size:.8rem;
+      font-family:'Exo 2', sans-serif; font-weight:600;
+      padding:6px 14px; border-radius:50px; cursor:pointer;
+      transition:.2s;
+    }
+
+    .qr-btn:hover { background:var(--blue-light); color:var(--white); }
+
+    .chat-wa-btn {
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      background:#25d366; color:var(--white);
+      text-decoration:none; padding:13px;
+      font-family:'Exo 2', sans-serif; font-weight:700; font-size:.9rem;
+      transition:background .2s;
+    }
+
+    .chat-wa-btn:hover { background:#1da851; }
+
+    /* ──────────── WA FLOAT ──────────── */
+    .wa-float {
+      position:fixed; bottom:24px; left:24px; z-index:999;
+      background:#25d366; color:var(--white);
+      width:60px; height:60px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.6rem; text-decoration:none;
+      box-shadow:0 6px 20px rgba(37,211,102,.5);
+      transition:transform .2s, box-shadow .2s;
+    }
+
+    .wa-float:hover {
+      transform:scale(1.1);
+      box-shadow:0 10px 28px rgba(37,211,102,.7);
+    }
+
+    .wa-tooltip {
+      position:absolute; left:72px; bottom:50%;
+      transform:translateY(50%);
+      background:var(--gray-dark); color:var(--white);
+      padding:6px 12px; border-radius:8px;
+      font-size:.8rem; font-family:'Exo 2', sans-serif;
+      white-space:nowrap; opacity:0; pointer-events:none;
+      transition:opacity .2s;
+    }
+
+    .wa-float:hover .wa-tooltip { opacity:1; }
+
+    /* ──────────── FORMULARIO ──────────── */
+    #contacto {
+      padding:90px 5%;
+      background:linear-gradient(180deg, #e8ecf0 0%, #d6e6f5 100%);
+    }
+
+    .form-wrap {
+      max-width:700px; margin:0 auto;
+      background:var(--white);
+      border-radius:20px;
+      box-shadow:var(--shadow);
+      padding:50px 48px;
+    }
+
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+
+    .form-group {
+      display:flex; flex-direction:column; gap:7px;
+    }
+
+    .form-group.full { grid-column:1/-1; }
+
+    .form-group label {
+      font-family:'Exo 2', sans-serif; font-weight:700;
+      font-size:.83rem; letter-spacing:.06em; text-transform:uppercase;
+      color:var(--blue-deep);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      border:1.5px solid #dde3ea;
+      border-radius:8px; padding:12px 16px;
+      font-family:'Source Sans 3', sans-serif; font-size:.95rem;
+      color:var(--gray-dark); background:var(--white);
+      transition:border-color .2s, box-shadow .2s;
+      outline:none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color:var(--blue-light);
+      box-shadow:0 0 0 3px rgba(58,143,217,.12);
+    }
+
+    .form-group textarea { min-height:120px; resize:vertical; }
+
+    .btn-submit {
+      width:100%; background:var(--blue-mid);
+      color:var(--white); border:none;
+      padding:15px; border-radius:10px;
+      font-family:'Exo 2', sans-serif; font-weight:800;
+      font-size:1rem; letter-spacing:.05em;
+      cursor:pointer; display:flex; align-items:center;
+      justify-content:center; gap:10px;
+      transition:background .2s, transform .2s;
+      margin-top:10px;
+    }
+
+    .btn-submit:hover { background:var(--blue-deep); transform:translateY(-1px); }
+
+    /* ──────────── FOOTER ──────────── */
+    footer {
+      background:var(--blue-deep);
+      padding:48px 5% 28px;
+      color:rgba(255,255,255,.7);
+    }
+
+    .footer-inner {
+      display:grid; grid-template-columns:2fr 1fr 1fr; gap:40px;
+      max-width:1100px; margin:0 auto 40px;
+    }
+
+    .footer-brand img {
+      height:50px; filter:brightness(0) invert(1);
+      margin-bottom:14px;
+    }
+
+    .footer-brand p {
+      font-size:.9rem; line-height:1.8; max-width:280px;
+    }
+
+    .footer-col h4 {
+      font-family:'Exo 2', sans-serif; font-weight:800;
+      font-size:.9rem; text-transform:uppercase; letter-spacing:.1em;
+      color:var(--white); margin-bottom:16px;
+    }
+
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+
+    .footer-col ul a {
+      color:rgba(255,255,255,.65); text-decoration:none;
+      font-size:.9rem; transition:color .2s;
+    }
+
+    .footer-col ul a:hover { color:var(--accent); }
+
+    .footer-contact li {
+      display:flex; align-items:center; gap:10px; font-size:.9rem;
+    }
+
+    .footer-contact i { color:var(--accent); font-size:.9rem; }
+
+    .footer-bar {
+      border-top:1px solid rgba(255,255,255,.1);
+      padding-top:22px;
+      display:flex; align-items:center; justify-content:space-between;
+      max-width:1100px; margin:0 auto;
+      font-size:.82rem;
+    }
+
+    .footer-socials { display:flex; gap:14px; }
+
+    .footer-socials a {
+      color:rgba(255,255,255,.6); font-size:1.1rem;
+      transition:color .2s;
+    }
+
+    .footer-socials a:hover { color:var(--accent); }
+
+    /* ──────────── ANIMATIONS ──────────── */
+    @keyframes fadeDown {
+      from { opacity:0; transform:translateY(-20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%,100% { transform:translateX(-50%) translateY(0); }
+      50%      { transform:translateX(-50%) translateY(8px); }
+    }
+
+    /* ──────────── RESPONSIVE ──────────── */
+    @media(max-width:900px){
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .mv-grid { grid-template-columns:1fr; }
+      .logo-section-inner { grid-template-columns:1fr; text-align:center; }
+      .logo-display { padding:32px; }
+      .logo-display img { width:150px; }
+      .form-grid { grid-template-columns:1fr; }
+      .footer-inner { grid-template-columns:1fr; }
+      .footer-bar { flex-direction:column; gap:14px; }
+      .chatbot-panel { width:calc(100vw - 48px); right:24px; }
+    }
+
+    @media(max-width:600px){
+      .form-wrap { padding:32px 24px; }
+      .carousel-slide img { height:300px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<nav>
+  <a href="#inicio" class="nav-logo">
+    <img src="logotec.jpeg" alt="TecnoInnova" onerror="this.style.display='none'"/>
+    <span class="nav-brand">Tecno<span>Innova</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#mision">Misión & Visión</a></li>
+    <li><a href="#valores">Valores</a></li>
+    <li><a href="#logo">Nosotros</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+    <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu(this)">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section id="inicio">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-shield-halved"></i> Seguridad & Automatización</div>
+    <img src="logotec.jpeg" alt="TecnoInnova logo" class="hero-logo-img"
+         onerror="this.src='https://picsum.photos/seed/tecno/130/130'; this.style.borderRadius='50%'"/>
+    <h1 class="hero-title">Protección Inteligente<br/>para tu <span>Mundo Digital</span></h1>
+    <p class="hero-subtitle">Instalación, venta y mantenimiento de equipos de seguridad electrónica y automatización de última generación.</p>
+    <div class="hero-btns">
+      <a href="#servicios" class="btn-primary"><i class="fas fa-eye"></i> Conoce nuestros servicios</a>
+      <a href="https://wa.me/525532381892?text=Hola%20TecnoInnova%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" class="btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp Directo</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><i class="fas fa-chevron-down"></i> SCROLL</div>
+</section>
+
+<!-- ═══════ CAROUSEL ═══════ -->
+<section id="servicios">
+  <div class="section-header">
+    <p class="section-tag">Lo que hacemos</p>
+    <h2 class="section-title">Nuestros Servicios</h2>
+    <p class="section-sub">Soluciones tecnológicas avanzadas para proteger y automatizar hogares, negocios y empresas.</p>
+  </div>
+
+  <div class="carousel-wrap">
+    <div class="carousel-track" id="carouselTrack">
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1200&h=480&fit=crop" alt="CCTV & Videovigilancia"/>
+        <div class="slide-caption">
+          <h3><i class="fas fa-video"></i> CCTV & Videovigilancia</h3>
+          <p>Sistemas de cámaras de alta resolución para monitoreo 24/7 en tiempo real.</p>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=480&fit=crop" alt="Alarmas & Sensores"/>
+        <div class="slide-caption">
+          <h3><i class="fas fa-bell"></i> Alarmas & Sensores</h3>
+          <p>Detección de intrusos, humo, gas y movimiento con alertas instantáneas.</p>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1521618755572-156ae0cdd74d?w=1200&h=480&fit=crop" alt="GPS & Rastreo Vehicular"/>
+        <div class="slide-caption">
+          <h3><i class="fas fa-location-dot"></i> GPS & Rastreo Vehicular</h3>
+          <p>Control y monitoreo de flota vehicular con plataformas de gestión en tiempo real.</p>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1558002038-1055907df827?w=1200&h=480&fit=crop" alt="Automatización del Hogar"/>
+        <div class="slide-caption">
+          <h3><i class="fas fa-house-signal"></i> Automatización del Hogar</h3>
+          <p>Control inteligente de iluminación, accesos, clima y más desde tu smartphone.</p>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&h=480&fit=crop" alt="Redes & Conectividad"/>
+        <div class="slide-caption">
+          <h3><i class="fas fa-network-wired"></i> Redes & Conectividad</h3>
+          <p>Instalación de redes empresariales, Wi-Fi profesional y cableado estructurado.</p>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-btn carousel-prev" onclick="moveSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+    <button class="carousel-btn carousel-next" onclick="moveSlide(1)"><i class="fas fa-chevron-right"></i></button>
+  </div>
+  <div class="carousel-dots" id="carouselDots"></div>
+</section>
+
+<!-- ═══════ MISIÓN & VISIÓN ═══════ -->
+<section id="mision">
+  <div class="section-header">
+    <p class="section-tag">Quiénes somos</p>
+    <h2 class="section-title">Misión & Visión</h2>
+  </div>
+
+  <div class="mv-grid">
+    <div class="mv-card">
+      <div class="mv-icon"><i class="fas fa-bullseye"></i></div>
+      <h2>Misión</h2>
+      <p>Brindar soluciones innovadoras en seguridad electrónica y automatización mediante la instalación, venta y mantenimiento de equipos tecnológicos de alta calidad, ofreciendo confianza, eficiencia y atención personalizada a nuestros clientes, contribuyendo a la protección y modernización de hogares, negocios y empresas.</p>
+    </div>
+    <div class="mv-card vision">
+      <div class="mv-icon"><i class="fas fa-eye"></i></div>
+      <h2>Visión</h2>
+      <p>Ser una empresa líder y reconocida a nivel regional y nacional en el sector de seguridad electrónica y automatización, destacando por nuestra innovación tecnológica, compromiso con la calidad y excelencia en el servicio, adaptándonos constantemente a las nuevas tendencias digitales y necesidades de nuestros clientes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ VALORES ═══════ -->
+<section id="valores">
+  <div class="section-header">
+    <p class="section-tag">Nuestros pilares</p>
+    <h2 class="section-title">Valores Corporativos</h2>
+    <p class="section-sub">Los principios que guían cada proyecto y cada relación con nuestros clientes.</p>
+  </div>
+
+  <div class="valores-grid">
+    <div class="valor-card">
+      <span class="valor-icon">🔒</span>
+      <h3>Seguridad</h3>
+      <p>Trabajamos para ofrecer tranquilidad y protección mediante soluciones confiables y eficientes que salvaguardan lo que más importa.</p>
+    </div>
+    <div class="valor-card">
+      <span class="valor-icon">💡</span>
+      <h3>Innovación</h3>
+      <p>Buscamos constantemente nuevas tecnologías y herramientas que permitan mejorar nuestros servicios y la experiencia del cliente.</p>
+    </div>
+    <div class="valor-card">
+      <span class="valor-icon">🤝</span>
+      <h3>Responsabilidad</h3>
+      <p>Cumplimos con nuestros compromisos de manera profesional, honesta y puntual, respetando siempre los acuerdos establecidos.</p>
+    </div>
+    <div class="valor-card">
+      <span class="valor-icon">⭐</span>
+      <h3>Calidad</h3>
+      <p>Ofrecemos productos y servicios con altos estándares para garantizar el correcto funcionamiento y satisfacción de nuestros clientes.</p>
+    </div>
+    <div class="valor-card">
+      <span class="valor-icon">🛡️</span>
+      <h3>Confianza</h3>
+      <p>Construimos relaciones duraderas basadas en la transparencia y el buen servicio, siendo siempre un aliado confiable.</p>
+    </div>
+    <div class="valor-card">
+      <span class="valor-icon">🎯</span>
+      <h3>Compromiso</h3>
+      <p>Nos esforzamos diariamente por superar las expectativas de quienes confían en nosotros, entregando siempre lo mejor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SIGNIFICADO DEL LOGO ═══════ -->
+<section id="logo">
+  <div class="logo-section-inner">
+    <div class="logo-display">
+      <img src="logotec.jpeg" alt="Logo TecnoInnova"
+           onerror="this.src='https://picsum.photos/seed/tecnologo/220/220'; this.style.borderRadius='50%'"/>
+    </div>
+    <div class="logo-info">
+      <p class="section-tag">Nuestra identidad</p>
+      <h2 class="section-title">Significado del Logo</h2>
+      <p style="color:rgba(255,255,255,.75); margin-bottom:28px; line-height:1.8;">
+        El logotipo de TecnoInnova representa la integración de tecnología, seguridad y conectividad.
+      </p>
+      <div class="logo-items">
+        <div class="logo-item">
+          <div class="logo-item-dot"></div>
+          <p>La <strong>nube con terminaciones en óvalos</strong> simboliza la conectividad digital y la electrónica, representando la evolución tecnológica y el uso de internet en los sistemas modernos.</p>
+        </div>
+        <div class="logo-item">
+          <div class="logo-item-dot"></div>
+          <p>El <strong>ojo en el centro</strong> representa la vigilancia y la seguridad, reflejando el enfoque principal de la empresa en la protección y monitoreo.</p>
+        </div>
+        <div class="logo-item">
+          <div class="logo-item-dot"></div>
+          <p>El <strong>símbolo de ubicación</strong> alrededor del ojo hace referencia a los servicios iniciales de rastreo GPS, marcando los orígenes y crecimiento de la empresa.</p>
+        </div>
+        <div class="logo-item">
+          <div class="logo-item-dot"></div>
+          <p>Los colores <strong>azul y gris</strong> transmiten tranquilidad, seriedad, confianza y seguridad, valores fundamentales que identifican a la empresa y sus servicios.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ MAPA ═══════ -->
+<section id="ubicacion">
+  <div class="section-header">
+    <p class="section-tag">Encuéntranos</p>
+    <h2 class="section-title">Nuestra Ubicación</h2>
+    <p class="section-sub">Visítanos o contáctanos para agendar una cita y recibir asesoría personalizada.</p>
+  </div>
+
+  <div class="map-wrap">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3751.830560506465!2d-99.12845430000003!3d19.8893754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d22daff2e22311%3A0x8f5dc9d73d7d14b6!2sInsurgentes%2C%20Estado%20de%20M%C3%A9xico!5e0!3m2!1ses-419!2smx!4v1778854137667!5m2!1ses-419!2smx" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<!-- ═══════ FORMULARIO ═══════ -->
+<section id="contacto">
+  <div class="section-header">
+    <p class="section-tag">Escríbenos</p>
+    <h2 class="section-title">Formulario de Sugerencias</h2>
+    <p class="section-sub">Tu opinión nos ayuda a mejorar. Envíanos tu mensaje y te responderemos a la brevedad.</p>
+  </div>
+
+  <div class="form-wrap">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nombre</label>
+        <input type="text" id="f-nombre" placeholder="Tu nombre completo"/>
+      </div>
+      <div class="form-group">
+        <label>Teléfono</label>
+        <input type="tel" id="f-telefono" placeholder="Tu número de contacto"/>
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" id="f-email" placeholder="correo@ejemplo.com"/>
+      </div>
+      <div class="form-group">
+        <label>Tipo de consulta</label>
+        <select id="f-tipo">
+          <option value="">Selecciona una opción</option>
+          <option>Cotización de servicio</option>
+          <option>Sugerencia de mejora</option>
+          <option>Queja o reclamo</option>
+          <option>Soporte técnico</option>
+          <option>Información general</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Mensaje</label>
+        <textarea id="f-mensaje" placeholder="Escribe tu mensaje, sugerencia o consulta aquí..."></textarea>
+      </div>
+    </div>
+    <button class="btn-submit" onclick="enviarWhatsApp()">
+      <i class="fab fa-whatsapp"></i> Enviar por WhatsApp
+    </button>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="logotec.jpeg" alt="TecnoInnova"
+           onerror="this.style.display='none'"/>
+      <p style="font-family:'Exo 2',sans-serif; font-weight:700; font-size:1.1rem; color:#fff; margin-bottom:10px;">TecnoInnova</p>
+      <p>Soluciones innovadoras en seguridad electrónica y automatización. Protegemos y modernizamos tu entorno.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#mision">Misión & Visión</a></li>
+        <li><a href="#valores">Valores</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul class="footer-contact">
+        <li><i class="fab fa-whatsapp"></i>
+          <a href="https://wa.me/525532381892" target="_blank">55 3238 1892</a>
+        </li>
+        <li><i class="fas fa-envelope"></i>
+          <a href="mailto:contacto@tecnoinnova.mx">contacto@tecnoinnova.mx</a>
+        </li>
+        <li><i class="fas fa-map-marker-alt"></i>
+          <span>México</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span>© 2025 TecnoInnova. Todos los derechos reservados.</span>
+    <div class="footer-socials">
+      <a href="https://wa.me/525532381892" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════ WA FLOAT ═══════ -->
+<a href="https://wa.me/525532381892?text=Hola%20TecnoInnova%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n"
+   target="_blank" class="wa-float">
+  <i class="fab fa-whatsapp"></i>
+  <span class="wa-tooltip">Chatea con nosotros</span>
+</a>
+
+<!-- ═══════ CHATBOT ═══════ -->
+<button class="chatbot-trigger" onclick="toggleChat()" id="chatTrigger" title="Chat rápido">
+  <i class="fas fa-comment-dots" id="chatIcon"></i>
+</button>
+
+<div class="chatbot-panel" id="chatPanel">
+  <div class="chat-header">
+    <div class="chat-avatar"><i class="fas fa-robot"></i></div>
+    <div class="chat-header-info">
+      <h4>Asistente TecnoInnova</h4>
+      <div class="chat-status"><div class="status-dot"></div> En línea</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()"><i class="fas fa-times"></i></button>
+  </div>
+
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot">
+      ¡Hola! 👋 Soy el asistente de <strong>TecnoInnova</strong>. ¿En qué puedo ayudarte hoy?
+    </div>
+    <div class="quick-replies">
+      <button class="qr-btn" onclick="botReply('cotizacion')">💰 Cotizar servicio</button>
+      <button class="qr-btn" onclick="botReply('servicios')">🔧 Ver servicios</button>
+      <button class="qr-btn" onclick="botReply('ubicacion')">📍 Ubicación</button>
+      <button class="qr-btn" onclick="botReply('soporte')">🛠️ Soporte técnico</button>
+      <button class="qr-btn" onclick="botReply('horarios')">🕐 Horarios</button>
+      <button class="qr-btn" onclick="botReply('contacto')">📞 Contactar asesor</button>
+    </div>
+  </div>
+
+  <a href="https://wa.me/525532381892?text=Hola%20TecnoInnova%2C%20necesito%20ayuda"
+     target="_blank" class="chat-wa-btn">
+    <i class="fab fa-whatsapp"></i> Continuar en WhatsApp
+  </a>
+</div>
+
+<!-- ═══════ SCRIPTS ═══════ -->
+<script>
+  /* ─── Carousel ─── */
+  let current = 0;
+  const slides = document.querySelectorAll('.carousel-slide');
+  const dotsContainer = document.getElementById('carouselDots');
+  const track = document.getElementById('carouselTrack');
+
+  slides.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' active':'');
+    d.onclick = () => goTo(i);
+    dotsContainer.appendChild(d);
+  });
+
+  function goTo(n) {
+    current = (n + slides.length) % slides.length;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    document.querySelectorAll('.dot').forEach((d,i) =>
+      d.classList.toggle('active', i === current));
+  }
+
+  function moveSlide(dir) { goTo(current + dir); }
+
+  setInterval(() => moveSlide(1), 5000);
+
+  /* ─── Chatbot ─── */
+  function toggleChat() {
+    const panel = document.getElementById('chatPanel');
+    const icon  = document.getElementById('chatIcon');
+    panel.classList.toggle('open');
+    icon.className = panel.classList.contains('open')
+      ? 'fas fa-times'
+      : 'fas fa-comment-dots';
+  }
+
+  const replies = {
+    cotizacion: {
+      text:'📋 Para una cotización personalizada, cuéntanos qué tipo de instalación necesitas. También puedes enviarnos un mensaje directo por WhatsApp y un asesor te atenderá de inmediato.',
+      actions:[{label:'💬 Cotizar por WhatsApp', url:'https://wa.me/525532381892?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n%20de%20servicio'}]
+    },
+    servicios: {
+      text:'🔧 Ofrecemos: 📹 CCTV & Videovigilancia, 🔔 Alarmas & Sensores, 📍 GPS & Rastreo, 🏠 Automatización del Hogar, 🌐 Redes & Conectividad. ¿Cuál te interesa?',
+      actions:[]
+    },
+    ubicacion: {
+      text:'📍 Nos encontramos en México. Para indicaciones precisas, consulta nuestro mapa o escríbenos por WhatsApp.',
+      actions:[{label:'🗺️ Ver en el mapa', url:'#ubicacion'}]
+    },
+    soporte: {
+      text:'🛠️ Para soporte técnico contáctanos directo. Un técnico certificado atenderá tu caso a la brevedad.',
+      actions:[{label:'🔧 Soporte por WhatsApp', url:'https://wa.me/525532381892?text=Necesito%20soporte%20t%C3%A9cnico'}]
+    },
+    horarios: {
+      text:'🕐 Atendemos de <strong>Lunes a Viernes 9:00 - 18:00</strong> y <strong>Sábados 9:00 - 14:00</strong>. También puedes dejarnos un mensaje fuera de horario y te contactamos.',
+      actions:[]
+    },
+    contacto: {
+      text:'📞 Con gusto un asesor de TecnoInnova te atenderá personalmente. Haz clic abajo para iniciar la conversación.',
+      actions:[{label:'💬 Hablar con asesor', url:'https://wa.me/525532381892?text=Hola%2C%20quiero%20hablar%20con%20un%20asesor'}]
+    }
+  };
+
+  function botReply(key) {
+    const body = document.getElementById('chatBody');
+    const r = replies[key];
+    if(!r) return;
+
+    // Remove quick replies
+    const qr = body.querySelector('.quick-replies');
+    if(qr) qr.remove();
+
+    // Bot message
+    const msg = document.createElement('div');
+    msg.className = 'chat-msg bot';
+    msg.innerHTML = r.text;
+    body.appendChild(msg);
+
+    // Action buttons
+    if(r.actions.length) {
+      const wrap = document.createElement('div');
+      wrap.className = 'quick-replies';
+      r.actions.forEach(a => {
+        const btn = document.createElement('a');
+        btn.href = a.url; btn.target='_blank';
+        btn.className = 'qr-btn';
+        btn.textContent = a.label;
+        btn.style.textDecoration='none';
+        wrap.appendChild(btn);
+      });
+      body.appendChild(wrap);
+    }
+
+    // Back button
+    const back = document.createElement('div');
+    back.className = 'quick-replies';
+    const bb = document.createElement('button');
+    bb.className = 'qr-btn'; bb.textContent = '← Volver al menú';
+    bb.onclick = () => resetChat();
+    back.appendChild(bb);
+    body.appendChild(back);
+
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function resetChat() {
+    document.getElementById('chatBody').innerHTML = `
+      <div class="chat-msg bot">¡Hola! 👋 Soy el asistente de <strong>TecnoInnova</strong>. ¿En qué puedo ayudarte hoy?</div>
+      <div class="quick-replies">
+        <button class="qr-btn" onclick="botReply('cotizacion')">💰 Cotizar servicio</button>
+        <button class="qr-btn" onclick="botReply('servicios')">🔧 Ver servicios</button>
+        <button class="qr-btn" onclick="botReply('ubicacion')">📍 Ubicación</button>
+        <button class="qr-btn" onclick="botReply('soporte')">🛠️ Soporte técnico</button>
+        <button class="qr-btn" onclick="botReply('horarios')">🕐 Horarios</button>
+        <button class="qr-btn" onclick="botReply('contacto')">📞 Contactar asesor</button>
+      </div>`;
+  }
+
+  /* ─── Form → WhatsApp ─── */
+  function enviarWhatsApp() {
+    const nombre   = document.getElementById('f-nombre').value.trim();
+    const telefono = document.getElementById('f-telefono').value.trim();
+    const email    = document.getElementById('f-email').value.trim();
+    const tipo     = document.getElementById('f-tipo').value;
+    const mensaje  = document.getElementById('f-mensaje').value.trim();
+
+    if(!nombre || !mensaje) {
+      alert('Por favor completa al menos tu nombre y mensaje.');
+      return;
+    }
+
+    const txt = `Hola TecnoInnova, te escribo desde el formulario de su sitio web:%0A%0A` +
+      `👤 *Nombre:* ${nombre}%0A` +
+      (telefono ? `📞 *Teléfono:* ${telefono}%0A` : '') +
+      (email    ? `📧 *Email:* ${email}%0A`         : '') +
+      (tipo     ? `📋 *Tipo:* ${tipo}%0A`            : '') +
+      `%0A💬 *Mensaje:*%0A${encodeURIComponent(mensaje)}`;
+
+    window.open(`https://wa.me/525532381892?text=${txt}`, '_blank');
+  }
+
+  /* ─── Hamburger ─── */
+  function toggleMenu(el) {
+    el.classList.toggle('active');
+    const links = document.querySelector('.nav-links');
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '70px';
+    links.style.right = '0';
+    links.style.background = 'rgba(13,43,94,.97)';
+    links.style.padding = '20px 30px';
+    links.style.borderRadius = '0 0 12px 12px';
+    links.style.gap = '16px';
+    links.style.width = '220px';
+  }
+
+  /* ─── Scroll reveal ─── */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.valor-card, .mv-card, .form-wrap').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity .6s ease, transform .6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
